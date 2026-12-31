@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script>window.MAILBOX="https://heeni-ddungwa-default-rtdb.asia-southeast1.firebasedatabase.app"</script>
 <title>희니 키우기</title>
 <style>
 @font-face{font-family:G14;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri14.woff2) format("woff2");font-display:swap}
@@ -180,7 +181,7 @@ const $=i=>document.getElementById(i),T=window.THREE,rnd=(a,b)=>a+Math.random()*
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- 저장 ---------- */
-const KEY='heeni.pet.v1',S={food:62,joy:58,zip:80,love:0,lv:1,best:0,wear:'none',room:'mint',mute:false,sleep:false,body:'none',bb:0,qd:'',cPet:0,cFeed:0,cBall:0,cBrush:0,cNap:0,cDive:0,cWork:0,shell:0,hs:0,gift:0,deep:0,dives:0,tPet:0,tFeed:0,wk:0,ws:0,wl:0,exp:0,papers:0,shifts:0,tr:0,tw:0,tl:0,trips:0,msent:0,mgot:0,nyy:0,ld:'',card:'',lt:'',sent:'',box:'',evd:'',own:'',dex:'',medal:'',fur:'cream',fBed:'ufo',fDesk:'shelf',fWall:'planet',fRug:'flower',fDoll:'alien',t:Date.now()};
+const KEY='heeni.pet.v1',S={food:62,joy:58,zip:80,love:0,lv:1,best:0,wear:'none',room:'mint',mute:false,sleep:false,body:'none',bb:0,qd:'',cPet:0,cFeed:0,cBall:0,cBrush:0,cNap:0,cDive:0,cWork:0,shell:0,hs:0,gift:0,deep:0,dives:0,tPet:0,tFeed:0,wk:0,ws:0,wl:0,exp:0,papers:0,shifts:0,tr:0,tw:0,tl:0,trips:0,msent:0,mgot:0,nyy:0,ld:'',card:'',lt:'',lk:'',sent:'',box:'',evd:'',own:'',dex:'',medal:'',fur:'cream',fBed:'ufo',fDesk:'shelf',fWall:'planet',fRug:'flower',fDoll:'alien',t:Date.now()};
 const S0={...S};
 const NUM=['food','joy','zip','love','lv','best','bb','cPet','cFeed','cBall','cBrush','cNap','cDive','cWork','wk','ws','wl','exp','papers','shifts','shell','hs','gift','deep','dives','tPet','tFeed','tr','tw','tl','trips','msent','mgot','nyy','t'];
 function take(d){if(!d||typeof d!=='object')return;for(const k in S)if(typeof d[k]===typeof S[k]&&(!NUM.includes(k)||Number.isFinite(d[k])))S[k]=d[k];
@@ -364,7 +365,8 @@ function mailMake(){const t=mlDraft.trim().slice(0,140),g=GIFT[mlG];if(!t){mSay(
 async function mailCopy(){const a=$('ml-out');let ok=false;try{await navigator.clipboard.writeText(mlCode);ok=true;}catch{a.focus();a.select();a.setSelectionRange(0,a.value.length);try{ok=document.execCommand('copy');}catch{}}mSay(ok?'복사했어요! 카톡에 붙여넣어서 보내 주세요.':'위 칸을 길게 눌러 전체 복사해 주세요.');}
 function mailRead(){const raw=$('ml-in2').value,o=openL(raw);if(!o){mSay(raw.trim()?'편지가 잘렸거나 달라요. 받은 글을 처음부터 끝까지 다시 붙여넣어 주세요.':'받은 편지를 먼저 붙여넣어 주세요.');FX.miss();return;}
   if(has('sent',o.i)){mSay('이건 내가 쓴 편지예요. 친구에게 보내 주세요!');return;}if(has('lt',o.i)){mSay('이미 열어 본 편지예요. 아래 편지함에 있어요.');return;}
-  mlIn='';keep('lt',o.i,300);S.mgot++;const m=o.m.slice(0,140),w=whoL(o.f),g=Object.hasOwn(GIFT,o.g)?o.g:'heart';let t='';
+  mailGet(o);}
+function mailGet(o){mlIn='';keep('lt',o.i,300);S.mgot++;const m=o.m.slice(0,140),w=whoL(o.f),g=Object.hasOwn(GIFT,o.g)?o.g:'heart';let t='';
   if(g==='snack'){t='간식 도시락이 들어 있었어요!';}else if(g==='coin'){S.shell+=20;t='별조각 20개가 들어 있었어요!';}else if(g==='bouq'){if(has('own','fDoll:bouq')){S.shell+=30;t='꽃다발이 또 왔어요! 별조각 30개로 바꿔 뒀어요.';}else{put('own','fDoll:bouq');S.fDoll='bouq';t='꽃다발이 들어 있었어요! 방에 놓아 뒀어요.';}}else t='마음이 가득 들어 있었어요!';
   if(!has('own','body:couple')){put('own','body:couple');t+=' 첫 편지 선물로 커플티도 받았어요.';}
   S.box=JSON.stringify([[w,m,typeof o.d==='string'?o.d.slice(0,10):'',g],...boxL()].slice(0,100));G.dress();G.A.happy=3;G.A.hop=1;FX.up();save();mode='room';bar();tray();const[x,y]=G.headXY(.4);for(let k=0;k<8;k++)setTimeout(()=>love(x+rnd(-90,90),y+rnd(-40,40)),k*120);
@@ -385,8 +387,8 @@ let evLast='?';function tickers(){if(mode==='title'||!G)return;const k=evK();if(
   const l=$('t-left');if(l&&S.tr)l.textContent=hms(S.tw-nowT());const bd=$('ext').querySelector('[data-k=trip] b');if(bd&&S.tr)bd.textContent=leftS();const y=$('ny-left');if(y){const d=new Date(nowT());y.textContent=hms(new Date(d.getFullYear()+1,0,1)-d);}}
 setInterval(tickers,1000);
 const leftS=()=>{const m=Math.max(1,Math.ceil((S.tw-nowT())/6e4));return m>=60?Math.ceil(m/60)+'시간':m+'분';};
-function extra(){const k=evK();$('ext').hidden=mode==='play';$('ext').innerHTML=[['trip','여행','trip',S.tr?leftS():''],['mail','편지','mail',''],...(k?[['ev',k==='xmas'?'성탄절':EV[k][0],'pouch',evDone()?'':'!']]:[])].map(([a,n,i,b])=>`<button data-k="${a}" aria-pressed="${mode===a}">${I[i]}<span>${n}</span>${b?`<b>${b}</b>`:''}</button>`).join('');}
-function hail(){if(S.gift<3){S.gift=3;if(S.love>0)showUp('새로운 소식!',`${'희니'}가 여행을 떠날 수 있어요. 엽서를 모으면 13단계부터 20단계까지 더 친해져요. 친구와 편지도 주고받을 수 있고, 새 간식과 옷, 가구도 생겼어요.`,'신난다!');save();}tickers();}
+function extra(){const k=evK();$('ext').hidden=mode==='play';$('ext').innerHTML=[['trip','여행','trip',S.tr?leftS():''],['mail','편지','mail',NT.inbox.length||(NT.conf?'!':'')],...(k?[['ev',k==='xmas'?'성탄절':EV[k][0],'pouch',evDone()?'':'!']]:[])].map(([a,n,i,b])=>`<button data-k="${a}" aria-pressed="${mode===a}">${I[i]}<span>${n}</span>${b?`<b>${b}</b>`:''}</button>`).join('');}
+function hail(){if(S.gift<3){S.gift=3;if(S.love>0)showUp('새로운 소식!',`${'희니'}가 여행을 떠날 수 있어요. 엽서를 모으면 13단계부터 20단계까지 더 친해져요. 친구와 편지도 주고받을 수 있고, 새 간식과 옷, 가구도 생겼어요.`,'신난다!');save();}if(MB&&S.gift<4){S.gift=4;if(S.love>0&&!NT.c)showUp('편지가 바로 가요!','편지 버튼의 ‘연결’에서 친구와 암호를 한 번만 맞추면, 편지가 친구 게임으로 바로 도착해요. 기록도 자동으로 백업돼요.','좋아!',I.mail.replace('<img','<img class="big"'));save();}ntStart();tickers();}
 /* 새 화면들 */
 function trayX(t){const X=n=>`<p>${n}<button data-x="1">닫기</button></p>`;
   if(mode==='trip'){let h=X('여행')+tabs([['go','떠나기'],['album',`엽서 ${cards()}/24`]],tabT);
@@ -394,19 +396,75 @@ function trayX(t){const X=n=>`<p>${n}<button data-x="1">닫기</button></p>`;
       else h+=`<small class="tip">여행 중에도 함께 놀 수 있어요. 게임을 꺼도 시간이 흘러요.</small><button class="wide" data-tr="lunch" aria-pressed="${lunch}">${lunch?'✓ ':''}특별 도시락 싸 주기 (별조각 25개, 드문 엽서가 잘 나와요)</button><div class="place">`+TRIP.map((q,i)=>{const n=[0,1,2].filter(v=>has('card',i+''+v)).length;return tripOpen(i)?`<button data-go="${i}">${thumb(i,0,1.25)}<span>${q[1]}</span><em>${dur(q[2])} · 엽서 ${n}/3</em></button>`:`<button disabled>${I.none}<span>???</span><em>여행 ${i}번 하면 열려요</em></button>`;}).join('')+'</div>';}
     else h+=TRIP.map((q,i)=>`<h3>${tripOpen(i)?q[1]:'???'}${has('own',q[3]+':'+q[4])?' · 기념품 '+q[5]:''}</h3><div class="album">`+[0,1,2].map(v=>has('card',i+''+v)?`<button data-cd="${i}${v}" aria-label="${q[1]} 엽서 보기">${cardPic(i+''+v,1.25)}</button>`:`<button disabled aria-label="아직 없는 엽서"><b>${v===2?'★':'?'}</b></button>`).join('')+'</div>').join('')+'<small class="tip">★은 밤에만 찍히는 드문 엽서예요. 한 곳의 엽서 3장을 모으면 기념품을 받아요.</small>';
     t.innerHTML=h;}
-  else if(mode==='mail'){let h=X('편지')+tabs([['write','쓰기'],['read','받기'],['box','편지함']],mlT);
-    if(mlT==='write')h+=mlCode?`<small class="tip">편지가 완성됐어요! 복사해서 카톡으로 보내 주세요.</small><textarea id="ml-out" readonly aria-label="편지 코드">${esc(mlCode)}</textarea><button class="wide" data-ml="copy">편지 복사하기</button><button class="wide" data-ml="new">새 편지 쓰기</button>`
-      :`<textarea id="ml-in" class="tall" maxlength="140" placeholder="${'희니'}에게 하고 싶은 말을 써요 (140자까지)" aria-label="편지 쓰기">${esc(mlDraft)}</textarea><h3>같이 보낼 선물</h3><div class="two">`+Object.entries(GIFT).map(([k,g])=>`<button data-gf="${k}" aria-pressed="${mlG===k}">${I[{heart:'heart',snack:'bowl',coin:'shell',bouq:'bouq'}[k]]}<span>${g[0]}</span><em>${g[1]?I.shell+g[1]:'공짜'}</em></button>`).join('')+`</div><button class="wide" data-ml="make">편지 봉하기</button>`;
-    else if(mlT==='read')h+=`<small class="tip">카톡으로 받은 편지를 통째로 복사해서 붙여넣어요. 희니 게임과 뚱와 게임끼리 주고받을 수 있어요.</small><textarea id="ml-in2" class="tall" placeholder="받은 편지를 여기에 붙여넣어요" aria-label="받은 편지" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(mlIn)}</textarea><button class="wide" data-ml="open">받은 편지 열기</button>`;
+  else if(mode==='mail'){let h=X('편지')+tabs([['write','쓰기'],['read','받기'],['box','편지함'],...(MB?[['link','연결']]:[])],mlT);
+    if(mlT==='link'&&MB)h+=ntTray();else if(mlT==='write')h+=mlCode?`<small class="tip">편지가 완성됐어요! 복사해서 카톡으로 보내 주세요.</small><textarea id="ml-out" readonly aria-label="편지 코드">${esc(mlCode)}</textarea><button class="wide" data-ml="copy">편지 복사하기</button><button class="wide" data-ml="new">새 편지 쓰기</button>`
+      :`<textarea id="ml-in" class="tall" maxlength="140" placeholder="${linked()?NAME[you()]:'희니'}에게 하고 싶은 말을 써요 (140자까지)" aria-label="편지 쓰기">${esc(mlDraft)}</textarea><h3>같이 보낼 선물</h3><div class="two">`+Object.entries(GIFT).map(([k,g])=>`<button data-gf="${k}" aria-pressed="${mlG===k}">${I[{heart:'heart',snack:'bowl',coin:'shell',bouq:'bouq'}[k]]}<span>${g[0]}</span><em>${g[1]?I.shell+g[1]:'공짜'}</em></button>`).join('')+`</div>`+(linked()?`<button class="wide" data-ml="send">바로 보내기</button><button class="wide" data-ml="make">카톡용 코드로 만들기</button>`:`<button class="wide" data-ml="make">편지 봉하기</button>${MB?'<small class="tip">‘연결’에서 한 번만 연결하면 코드 없이 바로 보낼 수 있어요.</small>':''}`);
+    else if(mlT==='read')h+=(linked()?(NT.inbox.length?`<small class="tip">새 편지가 ${NT.inbox.length}통 왔어요!</small><button class="wide" data-ml="inbox">편지 열어 보기</button>`:`<small class="tip">새 편지가 오면 여기에 도착해요.</small><button class="wide" data-ml="check">우체통 확인하기</button>`)+'<h3>카톡 코드로 받았다면</h3>':'')+`<small class="tip">카톡으로 받은 편지를 통째로 복사해서 붙여넣어요. 희니 게임과 뚱와 게임끼리 주고받을 수 있어요.</small><textarea id="ml-in2" class="tall" placeholder="받은 편지를 여기에 붙여넣어요" aria-label="받은 편지" autocapitalize="off" autocomplete="off" spellcheck="false">${esc(mlIn)}</textarea><button class="wide" data-ml="open">받은 편지 열기</button>`;
     else{const b=boxL();h+=b.length?'<ul class="box">'+b.map(q=>`<li><span>${esc(q[1])}<small>${esc(q[0])}가 ${esc(q[2])}</small></span></li>`).join('')+'</ul><small class="tip">최근 편지 100통까지 보관해요.</small>':'<small class="tip">아직 받은 편지가 없어요. 친구에게 먼저 한 통 보내 볼까요?</small>';}
     t.innerHTML=h+`<small class="tip" id="ml-msg" role="status">${mlMsg}</small>`;}
   else if(mode==='ev'){const k=evK(),e=EV[k];if(!e){mode='room';return;}const d=new Date(nowT()),eve=k==='ny'&&d.getMonth()===11;t.innerHTML=X(e[0])+`<small class="tip">${e[3][0]}</small>`+(eve?`<div class="going"><span>새해까지<b id="ny-left">${hms(new Date(d.getFullYear()+1,0,1)-d)}</b></span></div>`:'')+`<button class="wide" data-evb="gift" ${evDone()?'disabled':''}>${evDone()?'내일 또 받을 수 있어요':e[1]}</button><button class="wide" data-evb="fire">불꽃놀이 하기</button><small class="tip">${has('own',e[2])?'':'첫 선물로 '+EVI.find(q=>q[1]===e[2].split(':')[1])[2]+' 옷을 받아요. '}${Object.values(FOODS).filter(f=>f.ev?.includes(k)).map(f=>f.n).join(', ')}도 간식에 나와요.</small>`;}}
 const thC={};const thumb=(p,v,k)=>`<img alt="" class="card" style="width:${72*k}px" src="${thC[p+''+v]=thC[p+''+v]||scene(p,v).toDataURL()}">`;
 function trayTap(d){if(d.k){return false;}if(d.go!==undefined){tripGo(+d.go);return true;}if(d.tr){if(d.tr==='lunch'){lunch=!lunch;FX.tap();tray();}else tripBack();return true;}if(d.cd){const q=TRIP[+d.cd[0]];showUp(q[1],`“${q[6][+d.cd[1]]}”`,'닫기',cardPic(d.cd));return true;}
-  if(d.gf){mlG=d.gf;FX.tap();tray();return true;}if(d.ml){({make:mailMake,copy:mailCopy,open:mailRead,new:()=>{mlCode='';mlMsg='';tray();}})[d.ml]();return true;}if(d.evb){if(d.evb==='gift')evGift();else{mode='room';bar();tray();fworks(8);G.A.happy=3;say(pick(EV[evK()]?.[3]?.slice(1)||['우와!']),3600);}return true;}
-  if(d.t&&mode==='trip'){tabT=d.t;FX.tap();tray();return true;}if(d.t&&mode==='mail'){mlT=d.t;mlMsg='';FX.tap();tray();return true;}return false;}
+  if(d.gf){mlG=d.gf;FX.tap();tray();return true;}if(d.me){NT.me=d.me;ntSave();FX.tap();tray();return true;}if(d.bk!==undefined){bkLoad(+d.bk);return true;}if(d.ml){if(!/^(ntoff|bkmine)$/.test(d.ml))NT.ask='';({...ntDo,make:mailMake,copy:mailCopy,open:mailRead,new:()=>{mlCode='';mlMsg='';tray();}})[d.ml]();return true;}if(d.evb){if(d.evb==='gift')evGift();else{mode='room';bar();tray();fworks(8);G.A.happy=3;say(pick(EV[evK()]?.[3]?.slice(1)||['우와!']),3600);}return true;}
+  if(d.t&&mode==='trip'){tabT=d.t;FX.tap();tray();return true;}if(d.t&&mode==='mail'){mlT=d.t;mlMsg='';NT.ask='';NT.list=null;FX.tap();tray();return true;}return false;}
 MEDALS.push(['t1','첫 여행','여행 한 번 다녀오기',10,()=>S.trips>=1],['t2','엽서 수집가','엽서 8장 모으기',40,()=>cards()>=8],['t3','세계 일주','엽서 24장 모두 모으기',200,()=>cards()>=24],['l1','첫 편지','친구에게 편지 쓰기',15,()=>S.msent>=1],['l2','단짝 우체통','편지 5통 받기',50,()=>S.mgot>=5]);
 
+/* ---------- 우체통: 편지를 바로 보내고, 기록을 자동으로 백업해요. 우리 암호로 잠가서 보내요 ---------- */
+const MB=(self.crypto?.subtle&&window.MAILBOX)||'',NKEY=KEY+'.net',PG='hn',NAME={h:'희니',d:'뚱와'},CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789',TE=new TextEncoder(),TD=new TextDecoder();
+const NT={c:'',me:PG==='dw'?'h':'d',dev:'',room:'',key:null,who:{},inbox:[],busy:false,last:0,sent:'',conf:null,list:null,ask:'',err:''};
+try{const d=JSON.parse(localStorage.getItem(NKEY)||'{}');if(/^[A-Z2-9]{16}$/.test(d.c||''))NT.c=d.c;if(NAME[d.me])NT.me=d.me;NT.dev=String(d.dev||'');NT.last=+d.last||0;}catch{}
+if(!NT.dev)NT.dev=Math.random().toString(36).slice(2,12);
+const ntSave=()=>{try{localStorage.setItem(NKEY,JSON.stringify({c:NT.c,me:NT.me,dev:NT.dev,last:NT.last}));}catch{}},you=()=>NT.me==='h'?'d':'h',dash=c=>c.replace(/(.{4})(?=.)/g,'$1-'),linked=()=>!!(MB&&NT.c);
+const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s);},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function ntKey(){if(NT.key)return;const c=NT.c,k=await crypto.subtle.importKey('raw',TE.encode(c),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:TE.encode('heeni-ddungwa/1'),iterations:150000},k,512)),key=await crypto.subtle.importKey('raw',b.slice(32),'AES-GCM',false,['encrypt','decrypt']);if(c!==NT.c)throw new Error('changed');NT.room=[...b.slice(0,32)].map(x=>x.toString(16).padStart(2,'0')).join('');NT.key=key;}
+async function seal(at,o){const iv=crypto.getRandomValues(new Uint8Array(12)),z=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:TE.encode(at)},NT.key,TE.encode(JSON.stringify(o)))),r=new Uint8Array(12+z.length);r.set(iv);r.set(z,12);return b64(r);}
+async function unseal(at,s){try{const r=un64(s);return JSON.parse(TD.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12),additionalData:TE.encode(at)},NT.key,r.slice(12))));}catch{return null;}}
+async function api(path,q='',method='GET',body,keepalive=false){await ntKey();const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(`${MB}/r/${NT.room}/${path}.json${q}`,{method,body:body===undefined?undefined:JSON.stringify(body),signal:c.signal,keepalive,cache:'no-store'});if(!r.ok)throw Object.assign(new Error('http'),{st:r.status});const j=await r.json();NT.err='';return j;}catch(e){NT.err=e.st===401||e.st===403?'우체통 문이 아직 잠겨 있어요. 보안 규칙을 확인해 주세요.':'인터넷이 잘 안 돼요. 조금 뒤에 다시 해 볼게요.';throw e;}finally{clearTimeout(t);}}
+/* 글을 쓰는 중에는 화면을 새로 그리지 않아요 */
+const ntDraw=()=>{extra();if(mode==='mail'&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName||''))tray();};
+const goodL=o=>o&&typeof o.m==='string'&&typeof o.i==='string'&&/^[a-z0-9]{4,20}$/.test(o.i);
+async function ntPoll(loud){if(!linked()||NT.busy)return;NT.busy=true;const code=NT.c;try{
+    const me=NT.me,at='l/'+me,q=S.lk?`?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(JSON.stringify(S.lk))}`:`?orderBy=${encodeURIComponent('"$key"')}&limitToLast=20`,r=await api(at,q)||{};let fresh=0,lastK='';
+    for(const k of Object.keys(r).sort()){if(k<=S.lk||NT.inbox.some(q=>q.k===k))continue;const o=await unseal(at,r[k]);lastK=k;if(!goodL(o)||has('lt',o.i)||NT.inbox.some(q=>q.o.i===o.i))continue;if(code!==NT.c)return;NT.inbox.push({k,o});fresh++;}
+    if(lastK&&!NT.inbox.length){S.lk=lastK;save();}
+    if(!NT.who[you()])NT.who=await api('w')||{};
+    if(fresh){extra();if(mode==='room'&&$('up').hidden){FX.up();G.A.happy=2;G.A.hop=1;say('편지 왔어! 얼른 열어 봐!',4200);}else toast('편지가 왔어요!');}
+    if(fresh||loud)ntDraw();
+  }catch{if(loud){mlMsg=NT.err;ntDraw();}}finally{NT.busy=false;}}
+function inOpen(){let q;while((q=NT.inbox.shift())){S.lk=q.k;if(!has('lt',q.o.i)){mailGet(q.o);return;}}save();ntDraw();}
+let sending=false,mlPid=['',''];
+async function mailSend(){const t=mlDraft.trim().slice(0,140),g=GIFT[mlG];if(sending)return;if(!t){mSay('편지를 먼저 써 주세요.');FX.miss();return;}if(S.shell<g[1]){mSay(`별조각가 ${g[1]-S.shell}개 모자라요. 다른 선물을 골라 주세요.`);FX.miss();return;}
+  sending=true;mSay('편지를 보내는 중이에요…');const gk=mlG,i=(mlPid=mlPid[1]===t+gk?mlPid:[nowT().toString(36)+Math.random().toString(36).slice(2,6),t+gk])[0],to='l/'+you();
+  try{await ntKey();await api(to,'','POST',await seal(to,{f:NT.me==='h'?'dw':'hn',m:t,g:gk,i,d:today()}));mlPid=['',''];mlDraft='';S.shell=Math.max(0,S.shell-g[1]);keep('sent',i,200);S.msent++;save();FX.up();hud();medals();G.A.happy=2;G.A.hop=1;mlMsg=`${NAME[you()]}에게 보냈어요!`+(NT.who[you()]?'':' 친구가 연결하면 바로 도착해요.');if(mode==='mail')tray();say('뚱와 편지, 우주 특급으로 보낼게!',3600);}
+  catch{mSay(NT.err+' 쓴 편지는 그대로 있어요.');FX.miss();}finally{sending=false;}}
+/* 자동 백업: 요일마다 한 칸씩, 최근 7일치를 남겨요 */
+const bkAt=()=>`b/${NT.me}-${PG}`,bkBrief=()=>({dev:NT.dev,t:Date.now(),lv:S.lv,sh:S.shell});
+let bkBusy=false,bkReady=false;
+async function bkCheck(){if(!linked()||bkReady)return;const at=bkAt(),raw=await api(at+'/m'),m=raw&&await unseal(at,raw);if(m&&m.dev!==NT.dev){const first=!NT.conf;NT.conf=m;extra();if(first&&mode==='room'&&S.love>0)showUp('다른 곳의 기록이 있어요',`다른 폰이나 앱에서 백업한 ${m.lv}단계 기록을 찾았어요. 편지 버튼의 ‘연결’에서 어떤 기록을 쓸지 골라 주세요. 고를 때까지 자동 백업은 쉬고 있어요.`,'알겠어!');ntDraw();}else{NT.conf=null;bkReady=true;}}
+async function bkSave(force,keepalive){if(!linked()||bkBusy||!begun)return false;const c=toCode();if(!force&&c===NT.sent)return true;bkBusy=true;try{await bkCheck();if(!bkReady)return false;const at=bkAt(),b=bkBrief(),slot=String(new Date().getDay()),body={[slot]:await seal(at,{...b,c}),m:await seal(at,b)};await api(at,'','PATCH',body,keepalive&&body[slot].length<55000);NT.sent=c;NT.last=b.t;ntSave();return true;}catch{return false;}finally{bkBusy=false;}}
+const when=t=>{const d=new Date(t),z=v=>String(v).padStart(2,'0');return `${d.getMonth()+1}월 ${d.getDate()}일 ${z(d.getHours())}:${z(d.getMinutes())}`;};
+async function bkList(){mSay('백업을 찾는 중이에요…');try{const at=bkAt(),r=await api(at)||{},l=[];for(const k in r)if(k!=='m'){const o=await unseal(at,r[k]);if(o&&fromCode(String(o.c)))l.push(o);}NT.list=l.sort((a,b)=>b.t-a.t);mlMsg=l.length?'되찾을 기록을 골라 주세요.':'아직 백업이 없어요.';}catch{mlMsg=NT.err;}if(mode==='mail')tray();}
+function bkLoad(i){const b=NT.list?.[i],o=b&&fromCode(String(b.c));if(!o)return;if(NT.ask!=='b'+i){NT.ask='b'+i;mSay(`${b.lv}단계 기록으로 바꿀까요? 지금 화면의 기록은 사라져요. 한 번 더 누르면 바뀌어요.`);return;}
+  NT.ask='';NT.list=null;NT.conf=null;NT.inbox=[];bkReady=true;mlMsg='';applyRec(o);bkSave(true);ntPoll();}
+async function bkMine(){if(NT.ask!=='mine'){NT.ask='mine';mSay('지금 이 게임의 기록으로 계속할까요? 한 번 더 누르면 정해져요.');return;}NT.ask='';NT.conf=null;bkReady=true;const ok=await bkSave(true);mlMsg=ok?'지금 기록으로 백업했어요!':NT.err;ntDraw();}
+/* 연결하기 */
+async function ntJoin(c,made){NT.c=c;NT.key=null;NT.room='';NT.who={};NT.inbox=[];NT.sent='';NT.last=0;NT.conf=null;NT.list=null;bkReady=false;mSay('연결하는 중이에요…');
+  try{const w=await api('w')||{};if(c!==NT.c)return;if(!made&&!Object.keys(w).length){NT.c='';NT.key=null;mSay('이 암호는 아직 만들어지지 않았어요. 글자를 다시 확인해 주세요.');FX.miss();return;}
+    await api('w/'+NT.me,'','PUT',true);NT.who={...w,[NT.me]:true};ntSave();FX.up();mlMsg=w[NT.me]&&!w[you()]?`‘${NAME[NT.me]}’는 이미 연결돼 있어요. 내가 ${NAME[you()]}라면 연결을 끊고 ‘${NAME[you()]}’를 골라 주세요.`:'연결됐어요!';if(!made)mlIn='';
+    if(mode==='mail')tray();extra();await bkSave(true).catch(()=>{});ntPoll(true);}
+  catch{NT.c='';NT.key=null;ntSave();mSay('연결하지 못했어요. '+NT.err);FX.miss();}}
+function ntMake(){const r=crypto.getRandomValues(new Uint32Array(16));ntJoin([...r].map(x=>CH[x%CH.length]).join(''),true);}
+let ntIn='';function ntEnter(){const m=/(?:[A-Z2-9]{4}[-\s]?){3}[A-Z2-9]{4}/.exec(ntIn.toUpperCase());if(!m){mSay(ntIn.trim()?'암호가 잘렸어요. 네 글자씩 네 묶음이에요.':'친구에게 받은 암호를 먼저 붙여넣어 주세요.');FX.miss();return;}ntIn='';ntJoin(m[0].replace(/[^A-Z2-9]/g,''),false);}
+async function ntCopy(){const u=location.origin+location.pathname.replace(/[^/]+\/?$/,''),t=`우리 암호야! 게임에서 편지 → 연결을 누르고, ‘${NAME[you()]}’를 고른 다음 이 암호를 넣어 줘.\n${dash(NT.c)}\n${u}`;try{await navigator.clipboard.writeText(t);mSay('복사했어요! 친구에게만 보내 주세요.');}catch{const a=$('nt-code');a.focus();a.select();mSay('위 암호를 길게 눌러 복사해 주세요.');}}
+function ntOff(){if(NT.ask!=='off'){NT.ask='off';mSay('연결을 끊으면 편지와 자동 백업이 멈춰요. 암호를 적어 뒀다면 한 번 더 눌러 주세요.');return;}Object.assign(NT,{c:'',key:null,room:'',who:{},inbox:[],conf:null,list:null,ask:'',last:0,sent:''});bkReady=false;ntSave();mlMsg='연결을 끊었어요.';extra();tray();}
+function ntTray(){if(!NT.c)return `<h3>나는 누구예요?</h3><div class="two">${['h','d'].map(k=>`<button data-me="${k}" aria-pressed="${NT.me===k}"><span>${NAME[k]}</span></button>`).join('')}</div><h3>둘 중 한 명만 눌러요</h3><button class="wide" data-ml="ntmake">우리 암호 만들기</button><h3>암호를 받았다면</h3><textarea id="nt-in" placeholder="받은 암호를 여기에 붙여넣어요" aria-label="우리 암호" autocapitalize="characters" autocomplete="off" spellcheck="false">${esc(ntIn)}</textarea><button class="wide" data-ml="ntgo">연결하기</button><small class="tip">한 번만 연결하면 편지가 바로 가고, 기록이 자동으로 백업돼요. 암호를 알면 편지와 백업을 볼 수 있으니 둘만 알고 있어요.</small>`;
+  const m=NT.conf;return `<small class="tip">나는 ${NAME[NT.me]} · ${NT.who[you()]?`${NAME[you()]}와 연결됐어요`:`${NAME[you()]}는 아직 연결 전이에요`}</small><h3>우리 암호</h3><textarea id="nt-code" readonly aria-label="우리 암호">${dash(NT.c)}</textarea><button class="wide" data-ml="ntcopy">암호 복사하기</button><small class="tip">폰을 바꿔도 이 암호로 기록을 되찾아요. 메모장에 꼭 적어 두세요.</small><h3>자동 백업</h3>`+(m?`<small class="tip">다른 곳에서 ${when(m.t)}에 백업한 ${+m.lv||1}단계 기록이 있어요. 어떤 기록을 쓸까요?</small><button class="wide" data-ml="bklist">백업한 기록 불러오기</button><button class="wide" data-ml="bkmine">지금 기록 계속 쓰기</button>`
+    :`<small class="tip">${NT.last?`마지막 백업: ${when(NT.last)}.`:'아직 백업 전이에요.'} 최근 7일치를 남겨 둬요.</small><button class="wide" data-ml="bknow">지금 백업하기</button><button class="wide" data-ml="bklist">백업에서 되찾기</button>`)
+    +(NT.list?.length?'<div class="two">'+NT.list.map((b,i)=>`<button data-bk="${i}"><span>${when(b.t)}</span><em>${+b.lv||1}단계 · ${I.shell}${+b.sh||0}</em></button>`).join('')+'</div>':'')+`<button class="wide" data-ml="ntoff">연결 끊기</button>`;}
+const ntDo={send:mailSend,inbox:inOpen,check:()=>{mSay('우체통을 살펴보는 중이에요…');mlMsg='';ntPoll(true);},ntmake:ntMake,ntgo:ntEnter,ntcopy:ntCopy,ntoff:ntOff,bklist:bkList,bkmine:bkMine,bknow:async()=>{mSay('백업하는 중이에요…');const ok=await bkSave(true);mlMsg=ok?'백업했어요!':NT.err;ntDraw();}};
+if(MB){setInterval(()=>{if(begun&&!document.hidden)ntPoll();},25000);setInterval(()=>{if(begun&&!document.hidden)bkSave();},120000);
+  document.addEventListener('visibilitychange',()=>{if(!begun)return;if(document.hidden){save();bkSave(false,true);}else ntPoll();});}
+const ntStart=()=>{if(linked())setTimeout(()=>{ntPoll();bkSave();},1800);};
 /* ---------- 소리 ---------- */
 let AC;const au=()=>{if(S.mute)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}catch{return null;}};
 function tone(f,f2,d,v=.09,at=0,type='sine'){const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03);}
@@ -424,7 +482,8 @@ const svSay=t=>{const m=$('sv-msg');if(m){m.textContent=t;m.scrollIntoView({bloc
 async function svCopy(){const a=$('sv-out');let ok=false;try{await navigator.clipboard.writeText(a.value);ok=true;}catch{a.focus();a.select();a.setSelectionRange(0,a.value.length);try{ok=document.execCommand('copy');}catch{}}svSay(ok?'복사했어요! 새로 키울 곳에서 붙여넣어 주세요.':'위 칸의 글자를 길게 눌러 전체 복사해 주세요.');}
 function svLoad(){const raw=$('sv-in').value,o=fromCode(raw);if(!o){svAsk='';svSay(raw.trim()?'코드가 잘렸거나 달라요. 처음부터 끝까지 다시 복사해 주세요.':'먼저 코드를 붙여넣어 주세요.');FX.miss();return;}
   if(svAsk!==raw){svAsk=raw;svSay(`${cl(Math.floor(+o.lv||1),1,20)}단계, 별조각 ${Math.max(0,Math.floor(+o.shell||0))}개 기록이에요. 지금 기록은 사라져요. 한 번 더 누르면 바뀌어요.`);return;}
-  svAsk='';for(const k in DEF)S[k]=DEF[k];take(o);tidy();save();mode='room';pre=null;G.setOffice(atWork());G.paint(S.room);G.dress();tools();hud();bar();tray();clock();FX.up();G.A.happy=2.5;G.A.hop=1;say(S.sleep?'쿨… 뚱와야… 음냐…':'뚱와다! 많이 보고 싶었어',4000);}
+  svAsk='';applyRec(o);}
+function applyRec(o){for(const k in DEF)S[k]=DEF[k];take(o);tidy();save();mode='room';pre=null;G.setOffice(atWork());G.paint(S.room);G.dress();tools();hud();bar();tray();clock();FX.up();G.A.happy=2.5;G.A.hop=1;say(S.sleep?'쿨… 뚱와야… 음냐…':'뚱와다! 많이 보고 싶었어',4000);}
 function hud(){for(const k of['food','joy','zip'])$('b-'+k).style.width=S[k]+'%';
   $('lv').textContent=`${S.lv}단계`;const a=S.lv>=20?1700+S.hs*200:NEED[S.lv-1],b=S.lv>=20?a+200:NEED[S.lv],n=Math.floor(cl((S.love-a)/(b-a),0,1)*6);$('shell').innerHTML=I.shell+`<span>${S.shell}</span>`;$('shell').setAttribute('aria-label',`별조각 ${S.shell}개`);
   $('hearts').innerHTML=Array.from({length:6},(_,i)=>heart(i<n?'#ff8cc0':'#fff3dc',i<n?'#e0508f':'#ecd2ae',i<n?'#ffd9ec':'#fff')).join('');$('hearts').setAttribute('aria-label',`친밀도 ${S.lv}단계, 하트 6개 중 ${n}개`);}
@@ -1018,7 +1077,7 @@ function go(k){if(mode==='sea'||mode==='paper')return;if(k==='save'){mode='book'
   else mode=mode===k?'room':k;
   bar();tray();}
 $('ext').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k);};
-$('tray').addEventListener('input',e=>{if(e.target.id==='ml-in')mlDraft=e.target.value;if(e.target.id==='ml-in2')mlIn=e.target.value;});
+$('tray').addEventListener('input',e=>{if(e.target.id==='ml-in')mlDraft=e.target.value;if(e.target.id==='ml-in2')mlIn=e.target.value;if(e.target.id==='nt-in')ntIn=e.target.value;});
 $('sl').onclick=$('sr').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;go(k);if(mode!=='play')$('n-'+k)?.focus({preventScroll:true});else document.activeElement?.blur();}};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(!b||!G)return;const{f,w,x,b:bd,g,t:tb,k:sk,v:sv,j:jb,sv:sq}=b.dataset;if(x){go(mode);return;}if(trayTap(b.dataset))return;FX.tap();if(sq){if(sq==='open'){mode='save';svAsk='';bar();tray();}else if(sq==='copy')svCopy();else svLoad();return;}if(jb!==undefined){goWork(+jb);return;}if(tb){if(mode==='deco'){tabD=tb;if(pre){pre=null;G.dress();}}else tabB=tb;tray();return;}if(sk){choose(sk,sv);return;}
   if(f){if(held?.eat)return;if(held?.k===f)held.auto=true;else{G.hold(f);}tray();$('tray').querySelector(`[data-f=${f}]`)?.focus({preventScroll:true});}

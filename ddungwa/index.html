@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffd0ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -184,7 +184,7 @@ img.card{height:auto;display:block;image-rendering:pixelated}#up-pic{display:gri
 @media(max-width:430px){#who h1,.st{letter-spacing:0}}
 @media(max-height:620px){.side button{height:48px}#game{padding:9px}}
 
-html{background:#ffd0ea;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}#game{height:100%}
+html{background:#ffd0ea;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}#game{height:100%}html,body{touch-action:pan-x pan-y}
 </style>
 <main id="game" class="intro">
   <header id="top">
@@ -965,7 +965,7 @@ function world(){
   {const g=k=>wears[k]=new T.Group();bodyW.bagp=new T.Group();
    {const w=bodyW.bagp;add(w,ms(new T.BoxGeometry(1.7,1.75,.6),'#ff7f8f'),0,1.35,-1.15);add(w,ms(new T.BoxGeometry(1.2,.7,.2),'#ffb3bd'),0,1.05,-1.5);add(w,ms(new T.TorusGeometry(.2,.05,6,12),'#ff5f78'),0,2.3,-1.1);for(const q of[-1,1])add(w,ms(new T.TorusGeometry(.62,.1,6,18,Math.PI*1.25).scale(.62,1,1.35),'#ff5f78'),q*.84,1.32,.32,0,Math.PI/2,Math.PI*.05);}
    {const w=g('ycap');add(w,ms(new T.SphereGeometry(.78,14,8,0,6.283,0,Math.PI/2).scale(1,.86,1),'#ffe06a',fl));add(w,ms(new T.CylinderGeometry(1.02,1.1,.09,18),'#ffd24d',fl),0,.02);add(w,ms(new T.CylinderGeometry(.79,.8,.14,16),'#ff8fbd'),0,.1);add(w,ms(ball3(.09),'#ffd24d'),0,.7);w.position.set(0,.86,.02);w.rotation.x=-.12;}
-   {const w=g('glasses');for(const q of[-1,1])add(w,ms(new T.TorusGeometry(.3,.045,6,18),'#7a5ad0'),q*.55,0,-.06,0,q*.4);add(w,ms(new T.BoxGeometry(.5,.055,.05),'#7a5ad0'),0,.04,.06);w.position.set(0,.02,1.16);}
+   {const w=g('glasses'),sv={roughness:.3,emissive:'#70747c',emissiveIntensity:.12};for(const q of[-1,1]){add(w,ms(new T.TorusGeometry(.41,.042,8,28),'#dadde2',sv),q*.57,0,-.08,0,q*.4);}add(w,ms(new T.TorusGeometry(.13,.035,6,12,Math.PI),'#dadde2',sv),0,.03,.05);w.position.set(0,.02,1.2);w.traverse(o=>{o.castShadow=false;});}
    {const w=g('band');add(w,ms(new T.TorusGeometry(1.1,.1,6,26).rotateX(Math.PI/2).scale(1.03,1.7,.93),'#ffffff'),0,0);add(w,new T.Mesh(new T.CircleGeometry(.17,16),new T.MeshBasicMaterial({color:'#ff4f66'})),0,.03,1.15,-.25);for(const q of[-1,1])add(w,ms(new T.BoxGeometry(.18,.6,.05),'#fff'),.95+q*.1,-.25,-.55,.2,0,.3+q*.2);w.position.set(0,.52,.02);w.rotation.x=-.12;}
    {const w=g('grad');add(w,ms(new T.CylinderGeometry(.68,.76,.42,12),'#5a4a9c',fl));add(w,ms(new T.BoxGeometry(1.75,.09,1.75),'#6f5fb8'),0,.26,0,0,Math.PI/4);add(w,ms(ball3(.08),'#ffd24d'),0,.33);add(w,ms(new T.BoxGeometry(.9,.03,.04),'#ffd24d'),.42,.33,.22,0,-.5);add(w,ms(new T.CylinderGeometry(.03,.07,.5,6),'#ffd24d'),.84,.06,.45);w.position.set(0,1.02,.02);w.rotation.set(-.04,0,-.08);}}
   const fRay=(()=>{const m=new T.Mesh(bod.children[0].geometry,new T.MeshBasicMaterial({side:T.DoubleSide})),q=new T.Raycaster();return y=>{q.set(new T.Vector3(0,y,6),new T.Vector3(0,0,-1));return q.intersectObject(m)[0]?.point.z??1;};})();
@@ -983,8 +983,8 @@ function world(){
    N('pumph',w=>{for(let i=0;i<7;i++)add(w,ms(ball3(.4,1,1.05,1),'#ff9f43',fm),Math.cos(i*.9)*.38,.25,Math.sin(i*.9)*.38);add(w,ms(new T.CylinderGeometry(.07,.12,.36,5),'#5fae5a'),0,.75,0,0,0,.25);add(w,ms(ball3(.18,1.4,.3,.8),'#7acb6a',fm),.25,.66);at(w,HC.hy-.05,-.08,-.1);});
    N('santa',w=>{add(w,ms(new T.TorusGeometry(.72,.2,7,18).rotateX(Math.PI/2),'#ffffff',fm));add(w,ms(new T.ConeGeometry(.7,1,10),'#ff5f70',fm),0,.48);add(w,ms(new T.ConeGeometry(.34,.7,8),'#ff5f70',fm),.32,.9,0,0,0,-1.25);add(w,ms(ball3(.2),'#ffffff',fm),.7,.82);at(w,HC.hy,-.12);});
    N('beanie',w=>{add(w,ms(new T.SphereGeometry(.92,14,7,0,6.283,0,Math.PI/2).scale(1,.85,1),'#8fc8ff',fm),0,.02);add(w,ms(new T.TorusGeometry(.9,.16,7,18).rotateX(Math.PI/2),'#ffffff',fm),0,.03);add(w,ms(ball3(.24),'#ffffff',fm),0,.92);for(let i=0;i<8;i++)add(w,ms(starG(.09,.03),'#ffffff'),Math.sin(i*.785)*.84,.42,Math.cos(i*.785)*.84,0,i*.785);at(w,.72,-.12);});
-   N('gat',w=>{add(w,ms(new T.CylinderGeometry(1.25,1.25,.05,24),'#3a3448',fm));add(w,ms(new T.CylinderGeometry(.46,.54,.72,14),'#4a4358',fm),0,.36);add(w,ms(new T.CylinderGeometry(.55,.55,.08,14),'#ff8fae'),0,.08);for(const q of[-1,1])for(let i=0;i<6;i++)add(w,ms(ball3(.06),i%2?'#ffe27a':'#ff8fae'),q*(1.08-i*.02),-.14-i*.17,.42);at(w,.95,-.08);});
-   N('pearl',w=>{add(w,ms(new T.TorusGeometry(.78,.05,6,22,Math.PI),'#ffd34d'),0,0,0,-.5);for(let i=0;i<7;i++){const a=(i+.5)/7*Math.PI,k=.1+.09*Math.sin(a);add(w,ms(ball3(k),'#fff6ff',{roughness:.15,emissive:'#e8d8ff',emissiveIntensity:.3}),Math.cos(a)*.8,Math.sin(a)*.72,-Math.sin(a)*.36+.1);}add(w,heartM(.13,.05,'#7fd8f0'),0,.62,-.1);w.position.set(0,.68,.5);});
+   N('gat',w=>{/* 얇은 말총 갓: 그림자가 얼굴에 지지 않아요 */add(w,ms(new T.CylinderGeometry(.62,1.28,.13,32,1,true),'#453e58',{flatShading:false,side:T.DoubleSide}),0,.02);add(w,ms(new T.TorusGeometry(1.28,.035,6,36).rotateX(Math.PI/2),'#2f2940'),0,-.045);add(w,ms(new T.CylinderGeometry(.47,.6,.74,18),'#544c6a',{flatShading:false}),0,.42);add(w,ms(new T.CylinderGeometry(.44,.47,.04,18),'#6a6184'),0,.8);add(w,ms(new T.CylinderGeometry(.605,.615,.11,18),'#ff8fae'),0,.13);for(const q of[-1,1])for(let i=0;i<6;i++)add(w,ms(ball3(.065),i%2?'#ffe27a':'#ff8fae'),q*(1.13-i*.015),-.1-i*.17,.36);at(w,.9,.13);w.traverse(o=>{o.castShadow=o.receiveShadow=false;});});
+   N('pearl',w=>{/* 머리 곡선을 따라 얹어요 */const hm=new T.Mesh(head.children[0].geometry,new T.MeshBasicMaterial({side:T.DoubleSide})),c0=head.children[0];hm.position.copy(c0.position);hm.quaternion.copy(c0.quaternion);hm.scale.copy(c0.scale);hm.updateMatrixWorld(true);const rc=new T.Raycaster(),on=(a,up)=>{const d=new T.Vector3(Math.cos(a),Math.sin(a)*.92,.42).normalize();rc.set(d.clone().multiplyScalar(6),d.clone().negate());const p=rc.intersectObject(hm)[0]?.point||d.clone();return p.addScaledVector(d,up);},A=i=>.5+(i/10)*(Math.PI-1);for(let i=0;i<20;i++){const a=on(A(i/2),.02),b=on(A(i/2+.5),.02),m=add(w,ms(new T.CylinderGeometry(.045,.045,a.distanceTo(b)*1.15,6),'#ffd34d'));m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());}for(let i=0;i<=10;i++){if(i===5)continue;const k=.085+.055*Math.sin(i/10*Math.PI),p=on(A(i),.03+k*.7);add(w,ms(ball3(k),'#fff6ff',{roughness:.15,emissive:'#e8d8ff',emissiveIntensity:.3}),p.x,p.y,p.z);}const p=on(Math.PI/2,.2);add(w,ms(ball3(.2,1,1,.5),'#ffd34d'),p.x,p.y,p.z-.06,-.3);add(w,heartM(.15,.06,'#7fd8f0'),p.x,p.y,p.z+.06,-.3);w.traverse(o=>{o.castShadow=false;});});
 
    /* ---- 뽑기 전용 옷 ---- */
    const ey=(w,x,y,z,k=.07)=>{add(w,new T.Mesh(ball3(k),new T.MeshBasicMaterial({color:'#4a2a38'})),x,y,z);add(w,new T.Mesh(ball3(k*.35),new T.MeshBasicMaterial({color:'#ffffff'})),x-k*.3,y+k*.4,z+k*.8);};
@@ -1229,7 +1229,7 @@ function world(){
   function iconOf(o,ry=.45,rx=.3,sx=1,n=18){const w=new T.Group(),q=o.clone();q.visible=true;q.scale.x*=sx;q.scale.z*=sx;q.position.set(0,0,0);q.rotation.set(0,0,0);w.add(q);w.rotation.set(rx,ry,0);w.updateMatrixWorld(true);const b=new T.Box3().setFromObject(w),c=b.getCenter(new T.Vector3()),s=Math.max(b.max.x-b.min.x,b.max.y-b.min.y)/2*1.14;return `<img alt="" width="36" height="36" src="${shot(w,n,n,[c.x-s,c.x+s,c.y-s,c.y+s],'#6b2f50').toDataURL()}">`;}
   function petPic(){const e0=eyes.map(e=>e.visible),l0=lids.map(e=>e.visible);eyes.forEach(e=>e.visible=true);lids.forEach(e=>e.visible=false);const w=new T.Group(),q=pet.clone();q.position.set(0,0,0);q.rotation.set(0,0,0);q.scale.setScalar(1);w.add(q);w.rotation.set(.06,-.18,0);w.updateMatrixWorld(true);eyes.forEach((e,i)=>e.visible=e0[i]);lids.forEach((e,i)=>e.visible=l0[i]);return shot(w,34,34,[-2.35,2.35,-.1,4.6],'#6b3f48');}
   const foodIcon=(k,n)=>iconOf(mk[k](),k==='ggold'?-.3:.4,['melon','pizza','gdonut','gonigi','ggold'].includes(k)?0:k==='gsushi'?.6:.35,1,n),roomImg=(k,n)=>`<img alt="" width="36" height="36" class="rm" src="${roomPic(k,n,n).toDataURL()}">`;
-  try{for(const k of['beret','cat','sglass','chef','halo','scrown','jok','fcrown','pumph','santa',...GP.filter(q=>q[0]==='wear').map(q=>q[1]),'beanie','gat','pearl'])I[k]=iconOf(wears[k],.35,.15);for(const k of['knit','overall','rain','couple','hanbok','cape','lei','rwing',...GP.filter(q=>q[0]==='body').map(q=>q[1])])I[k]=iconOf(bodyW[k],k==='cape'?2.6:.25,.12,k==='lei'||k==='rwing'||k==='gfairy'?1:.62);
+  try{for(const k of['glasses','beret','cat','sglass','chef','halo','scrown','jok','fcrown','pumph','santa',...GP.filter(q=>q[0]==='wear').map(q=>q[1]),'beanie','gat','pearl'])I[k]=iconOf(wears[k],.35,.15);for(const k of['knit','overall','rain','couple','hanbok','cape','lei','rwing',...GP.filter(q=>q[0]==='body').map(q=>q[1])])I[k]=iconOf(bodyW[k],k==='cape'?2.6:.25,.12,k==='lei'||k==='rwing'||k==='gfairy'?1:.62);
     for(const[a,l]of[['fBed',['cloudb','cakeb']],['fDesk',['tv','arcade']],['fWall',['clock','garland']],['fRug',['cloudr','paw']],['fDoll',['duck','whale','bouq']],...TRIP.filter(q=>q[3]!=='wear').map(q=>[q[3],[q[4]]]),...GP.filter(q=>SL[q[0]]).map(q=>[q[0],[q[1]]])])for(const k of l)I[k]=iconOf(SL[a][k],a==='fWall'?0:.4,a==='fRug'?1.15:a==='fWall'?0:.25);
     for(const k of['tteok','ice','melon','pizza','maca','soup','song','ppie','cane',...Object.keys(GFOOD)])I[k]=foodIcon(k,18);for(const k in GROOM)I[k]=roomImg(k,18);}catch(e){console.error(e);}
   const gArtC={},boxO=(o,w,h,line='#6b2f50')=>{const g=new T.Group();g.add(o);g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),s=Math.max((b.max.x-b.min.x)/w,(b.max.y-b.min.y)/h)/2*1.06;return shot(g,w,h,[c.x-s*w,c.x+s*w,c.y-s*h,c.y+s*h],line).toDataURL();};
@@ -1412,6 +1412,7 @@ window.claude?.hot?.snapshot?.(()=>({s:{...S},on:begun}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 
+for(const k of['gesturestart','gesturechange'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 </script>
 </body>
